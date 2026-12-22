@@ -1,0 +1,6 @@
+{
+  "name": "Spirit Fire - Ministère Musical Gospel",
+  "description": "Plateforme officielle du Ministère Spirit Fire : musique gospel, vision des Lévites, événements, espace membre, boutique et communauté.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

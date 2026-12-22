@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Merriweather", Georgia, Cambria, serif;
+  --font-headline: "Merriweather", Georgia, Cambria, serif;
+  --font-serif: "Merriweather", Georgia, Cambria, serif;
+  --font-body: "Lato", system-ui, -apple-system, sans-serif;
+  --font-sans: "Lato", system-ui, -apple-system, sans-serif;
+
+  --color-crimson: #c62828;
+  --color-crimson-bright: #e53935;
+  --color-ember: #d96b14;
+  --color-gold: #c99700;
+  --color-gold-bright: #f2be22;
+}
+
+@layer base {
+  html {
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+    background-color: #faf7f2;
+    color: #1f1916;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #100e0d;
+    color: #f3ede6;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-headline, .font-serif {
+    font-family: "Merriweather", Georgia, Cambria, serif;
+  }
+
+  button, a, select, input[type="checkbox"], input[type="radio"] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 100, 90, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 40, 40, 0.55);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
