@@ -1,0 +1,34 @@
+databases:
+  - name: spirit-fire-db
+    databaseName: spirit_fire
+    user: spirit_fire_user
+    plan: free
+    region: frankfurt
+
+services:
+  - type: web
+    name: collectif-spirit-fire
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run db:push && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_EMAIL
+        value: abednegomalonga@gmail.com
+      - key: SQL_SSL
+        value: "true"
+      - key: MEDIA_TOKEN_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: spirit-fire-db
+          property: connectionString
+      - key: FIREBASE_PROJECT_ID
+        value: august-compound-t3zd3
+      # Optionnel : seulement si vous ajoutez plus tard des opérations Firebase Admin avancées
+      # - key: FIREBASE_SERVICE_ACCOUNT_JSON
+      #   sync: false
