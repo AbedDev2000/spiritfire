@@ -6,7 +6,7 @@ declare global {
   var _postgresPool: Pool | undefined;
 }
 
-function shouldUseSsl(connectionString?: string, host?: string): boolean {
+function shouldUseSsl(connectionString?: string): boolean {
   const envFlag = (process.env['SQL_SSL'] || '').trim().toLowerCase();
   if (envFlag === 'true' || envFlag === '1' || envFlag === 'require') return true;
   if (envFlag === 'false' || envFlag === '0' || envFlag === 'disable') return false;
@@ -18,11 +18,6 @@ function shouldUseSsl(connectionString?: string, host?: string): boolean {
     return !isLocal;
   }
 
-  if (host) {
-    const isLocal = host === 'localhost' || host === '127.0.0.1' || host.startsWith('/cloudsql/');
-    return !isLocal && process.env['NODE_ENV'] === 'production';
-  }
-
   return false;
 }
 
@@ -30,7 +25,7 @@ export const createPool = () => {
   if (!global._postgresPool) {
     const databaseUrl = process.env['DATABASE_URL'];
     const host = process.env['SQL_HOST'];
-    const useSsl = shouldUseSsl(databaseUrl, host);
+    const useSsl = shouldUseSsl(databaseUrl);
 
     const config: PoolConfig = databaseUrl
       ? {
